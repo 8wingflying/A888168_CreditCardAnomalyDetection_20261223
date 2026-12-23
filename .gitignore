@@ -1,0 +1,16 @@
+# Dataset (> 100MB GitHub limit — download Kaggle Credit Card Fraud Detection dataset)
+creditcard.csv
+
+# Training & OS temporary files
+catboost_info/
+__pycache__/
+*.py[cod]
+~$*
+.DS_Store
+Thumbs.db
+
+# Unrelated local workspace notes
+MyPythonPackages.md
+executionA.md
+executionA.pptx
+executionA.docx
