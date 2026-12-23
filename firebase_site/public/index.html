@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A888168_CreditCardAnomalyDetection_20261223｜30 支異常偵測模型分析平台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>🛡️ 信用卡交易異常偵測模型分析平台（30 支演算法評測）</h1>
+      <p>專案名稱：<code>A888168_CreditCardAnomalyDetection_20261223</code> ｜ 資料集：Kaggle creditcard.csv（284,807 筆交易｜詐欺率 0.1727%）</p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">🏆 最高 PR-AUC</div>
+          <div class="val">0.8783</div>
+          <div class="sub">CatBoost (Original)｜FP 僅 4 筆</div>
+        </div>
+        <div class="kpi">
+          <div class="label">🥇 最高 F1-Score</div>
+          <div class="val">0.8852</div>
+          <div class="sub">ExtraTrees (Original)｜Precision 95.3%</div>
+        </div>
+        <div class="kpi">
+          <div class="label">🔎 最高 Recall</div>
+          <div class="val">91.84%</div>
+          <div class="sub">LogReg / LinearSVC（SMOTE / ADASYN）</div>
+        </div>
+        <div class="kpi">
+          <div class="label">📊 評測模型總數</div>
+          <div class="val">30 支模型</div>
+          <div class="sub">10 演算法 × Original / SMOTE / ADASYN</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-target="tab-board">📊 30 模型互動排行榜</button>
+      <button class="tab-btn" data-target="tab-charts">📈 視覺化分析圖表</button>
+      <button class="tab-btn" data-target="tab-code">💻 30 支演算法與程式碼</button>
+      <button class="tab-btn" data-target="tab-cost">💰 業務風控成本試算</button>
+      <button class="tab-btn" data-target="tab-report">📄 報告與檔案下載</button>
+    </nav>
+
+    <!-- Tab 1 -->
+    <section id="tab-board" class="tab-panel active">
+      <div class="card">
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>取樣策略篩選</label>
+            <div class="chk-row">
+              <label><input type="checkbox" name="samp" value="Original" checked /> Original</label>
+              <label><input type="checkbox" name="samp" value="SMOTE" checked /> SMOTE</label>
+              <label><input type="checkbox" name="samp" value="ADASYN" checked /> ADASYN</label>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label for="metricSelect">排序與圖表指標</label>
+            <select id="metricSelect">
+              <option value="PR_AUC" selected>PR_AUC（異常偵測核心指標）</option>
+              <option value="ROC_AUC">ROC_AUC</option>
+              <option value="F1">F1-Score</option>
+              <option value="Precision">Precision（精確率）</option>
+              <option value="Recall">Recall（召回率）</option>
+              <option value="MCC">MCC</option>
+              <option value="Train_Time_Sec">Train_Time_Sec（訓練最快）</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="minPrRange">最低 PR-AUC 門檻：<strong id="minPrVal">0.00</strong></label>
+            <input type="range" id="minPrRange" min="0" max="0.85" step="0.05" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">互動指標長條圖</h3>
+          <span id="filterCount" style="font-size:0.86rem;color:#64748b;"></span>
+        </div>
+        <div id="barChart" class="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">完整評估指標資料表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PR排名</th><th>演算法</th><th>取樣策略</th>
+                <th>PR-AUC</th><th>ROC-AUC</th><th>F1</th><th>Precision</th><th>Recall</th><th>MCC</th>
+                <th>TP / FP / FN</th><th>訓練秒數</th>
+              </tr>
+            </thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2 -->
+    <section id="tab-charts" class="tab-panel">
+      <div class="card">
+        <div class="ctrl-group" style="max-width:460px;margin-bottom:12px;">
+          <label for="chartSelect">選擇高解析分析圖表</label>
+          <select id="chartSelect" style="width:100%;"></select>
+        </div>
+        <div id="chartCaption" class="note-box"></div>
+        <img id="chartImg" class="chart-img" alt="Analysis Chart" />
+      </div>
+    </section>
+
+    <!-- Tab 3 -->
+    <section id="tab-code" class="tab-panel">
+      <div class="card">
+        <div class="controls" style="margin-bottom:14px;">
+          <div class="ctrl-group">
+            <label for="algoSelect">分類演算法（10 種）</label>
+            <select id="algoSelect"></select>
+          </div>
+          <div class="ctrl-group">
+            <label for="sampSelect">取樣策略（3 種）</label>
+            <select id="sampSelect">
+              <option value="Original" selected>Original（原始資料）</option>
+              <option value="SMOTE">SMOTE（合成少數過採樣）</option>
+              <option value="ADASYN">ADASYN（自適應合成取樣）</option>
+            </select>
+          </div>
+          <div class="ctrl-group" style="margin-left:auto;">
+            <label>&nbsp;</label>
+            <button id="copyCodeBtn" class="btn">📋 複製完整程式碼</button>
+          </div>
+        </div>
+        <h3 id="modelTitle" style="margin:6px 0 10px;"></h3>
+        <div id="modelMetrics" class="table-wrap" style="margin-bottom:14px;"></div>
+        <details style="margin-bottom:12px;">
+          <summary style="cursor:pointer;font-weight:700;color:#2563eb;">展開該模型 Markdown 摘要說明</summary>
+          <pre id="modelDoc" class="code-box" style="background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;margin-top:8px;"></pre>
+        </details>
+        <h4 style="margin:10px 0 6px;">獨立可執行 Python 程式碼</h4>
+        <pre id="modelCode" class="code-box"></pre>
+      </div>
+    </section>
+
+    <!-- Tab 4 -->
+    <section id="tab-cost" class="tab-panel">
+      <div class="card">
+        <h3 style="margin-top:0;">💰 金融風控成本試算器（基於 56,962 筆獨立測試集混淆矩陣）</h3>
+        <p style="color:#475569;margin-top:0;">調整「單筆詐欺漏抓損失 (FN)」與「單筆誤報人工複核／客服成本 (FP)」，即時找出業務總成本最低的冠軍模型：</p>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label for="fraudLoss">單筆詐欺漏抓損失 FN（NT$）</label>
+            <input type="number" id="fraudLoss" value="5000" min="100" step="500" />
+          </div>
+          <div class="ctrl-group">
+            <label for="fpCost">單筆誤報客服/複核成本 FP（NT$）</label>
+            <input type="number" id="fpCost" value="150" min="0" step="50" />
+          </div>
+        </div>
+        <div id="costSummary" class="cost-grid"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">總成本最低 Top 10 模型排行</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>排名</th><th>演算法</th><th>取樣策略</th><th>TP</th><th>FP</th><th>FN</th><th>漏抓損失</th><th>誤報成本</th><th>風控總成本</th></tr>
+            </thead>
+            <tbody id="costBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5 -->
+    <section id="tab-report" class="tab-panel">
+      <div class="card">
+        <h3 style="margin-top:0;">📥 專案成果檔案下載</h3>
+        <div class="dl-row">
+          <a class="btn" href="files/results_30models.csv" download>⬇️ results_30models.csv</a>
+          <a class="btn secondary" href="files/AnomalyDetection_Report.md" download>⬇️ AnomalyDetection_Report.md</a>
+          <a class="btn secondary" href="files/AnomalyDetection_30Models.pptx" download>⬇️ AnomalyDetection_30Models.pptx</a>
+          <a class="btn secondary" href="https://github.com/8wingflying/A888168_CreditCardAnomalyDetection_20261223" target="_blank">🔗 GitHub 儲存庫</a>
+        </div>
+        <h3>📄 完整分析報告原文（AnomalyDetection_Report.md）</h3>
+        <pre id="reportRaw" class="code-box" style="background:#f8fafc;color:#1e293b;border:1px solid #cbd5e1;white-space:pre-wrap;"></pre>
+      </div>
+    </section>
+
+    <footer>
+      A888168_CreditCardAnomalyDetection_20261223 ｜ Deployed on Firebase Hosting ｜ Built with Pure HTML/CSS/JS + Gradio Local App
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

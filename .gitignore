@@ -8,6 +8,8 @@ __pycache__/
 ~$*
 .DS_Store
 Thumbs.db
+.wrangler/
+.firebase/
 
 # Unrelated local workspace notes
 MyPythonPackages.md

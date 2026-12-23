@@ -25,12 +25,15 @@
 ```text
 .
 ├── anomaly_detection_30models.py      # 完整 30 模型批次訓練、評估與圖表產生主程式
+├── app.py                             # Gradio 本機互動分析與即時詐欺推論網站
 ├── results_30models.csv               # 30 支模型完整評估指標原始數據表
 ├── AnomalyDetection_Report.md         # 完整分析報告（含 30 模型排行榜與圖表解讀）
 ├── AnomalyDetection_30Models.pptx     # 16:9 專案分析重點簡報（12 頁）
 ├── charts/                            # 4 張視覺化分析圖表（PR-AUC、熱力圖、取樣影響、PR/ROC 曲線）
 ├── algorithms/                        # 10 種演算法精簡說明與程式碼索引（含 README.md）
-└── models_30/                         # 30 支獨立模型（30 份 .md 說明 + 30 支獨立 .py 腳本 + README.md）
+├── models_30/                         # 30 支獨立模型（30 份 .md 說明 + 30 支獨立 .py 腳本 + README.md）
+├── firebase_site/                     # Firebase Hosting 靜態網站與一鍵佈署腳本（deploy.ps1）
+└── cloudflare_site/                   # Cloudflare Pages 靜態網站與 Tunnel 腳本（deploy_cloudflare.ps1）
 ```
 
 ### 快速瀏覽入口
@@ -58,3 +61,12 @@
    cd models_30
    python 09_Original_CatBoost.py
    ```
+5. **啟動 Gradio 互動網站**：
+   ```bash
+   pip install gradio plotly
+   python app.py
+   ```
+6. **佈署至 Firebase Hosting 或 Cloudflare Pages**：
+   - Firebase Hosting：`cd firebase_site` → `.\deploy.ps1`
+   - Cloudflare Pages：`cd cloudflare_site` → `.\deploy_cloudflare.ps1`
+   - Cloudflare Quick Tunnel（免登入公開本機 Gradio）：`cd cloudflare_site` → `.\start_gradio_tunnel.ps1`
