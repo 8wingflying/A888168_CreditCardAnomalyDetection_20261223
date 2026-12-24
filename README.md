@@ -1,5 +1,7 @@
 # Credit Card Fraud / Anomaly Detection — 30 Models Benchmark
 
+> 🌐 **線上互動網站（GitHub Pages）**：https://8wingflying.github.io/A888168_CreditCardAnomalyDetection_20261223/
+
 本專案以 **Kaggle Credit Card Fraud Detection (`creditcard.csv`)** 資料集（284,807 筆交易、詐欺異常比例僅 `0.1727%`）為基礎，系統性比較 **10 種主流分類演算法 × 3 種取樣策略（`Original` / `SMOTE` / `ADASYN`）＝ 30 支異常偵測模型**。
 
 全程嚴格防資料洩漏（Zero Data Leakage）：先 80/20 分層切分 Train/Test，僅於訓練集擬合 `StandardScaler` 並執行 `SMOTE` / `ADASYN`，全部 30 支模型統一於未經變動之 56,962 筆真實不平衡測試集（含 98 筆真實詐欺）上評估。
@@ -33,7 +35,8 @@
 ├── algorithms/                        # 10 種演算法精簡說明與程式碼索引（含 README.md）
 ├── models_30/                         # 30 支獨立模型（30 份 .md 說明 + 30 支獨立 .py 腳本 + README.md）
 ├── firebase_site/                     # Firebase Hosting 靜態網站與一鍵佈署腳本（deploy.ps1）
-└── cloudflare_site/                   # Cloudflare Pages 靜態網站與 Tunnel 腳本（deploy_cloudflare.ps1）
+├── cloudflare_site/                   # Cloudflare Pages 靜態網站與 Tunnel 腳本（deploy_cloudflare.ps1）
+└── docs/                              # GitHub Pages 線上靜態網站（main 分支 /docs）
 ```
 
 ### 快速瀏覽入口
