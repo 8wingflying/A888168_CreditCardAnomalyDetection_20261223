@@ -2,6 +2,16 @@
 
 專案顯示名稱為 `A888168_CreditCardAnomalyDetection_20261230_OpenAICodex`。如供應商的識別碼只允許小寫英數及連字號，使用符合該供應商長度限制的別名，像 `a888168-creditcard-20261230`，網頁標題保留完整名稱。
 
+## Gradio Lite 瀏覽器版
+
+原始特徵的 Random Forest 可直接轉出成靜態 Gradio Lite 網站。預測在使用者瀏覽器中執行，保留原模型的標準化參數、樹與門檻。此頁用同一組靜態檔案發布到三個平台。FastAPI 獨立部署於 Python 主機。
+
+~~~powershell
+python deploy/build_lite.py
+~~~
+
+輸出為 deploy/site/index.html。首次載入需要從 CDN 取得 Gradio Lite 與 Pyodide。若要使用伺服器版 Gradio 入口，可改用 deploy/build_site.py 並指定後端。 [Gradio Lite 文件](https://gradio.app/4.44.1/guides/gradio-lite)
+
 ## Python 服務
 
 於具備 Docker 的環境執行以下指令。需先完成訓練並保留 `results/model.joblib`。容器內含 FastAPI、Gradio 和模型。Docker 相依版本以本機選出的 Random Forest／SMOTE 配方為準；若重訓後選中套件版 UMAP，請補上相符的 umap-learn 版本。
