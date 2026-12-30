@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!requirements-runtime.txt
+!app.py
+!modeling.py
+!results/
+!results/model.joblib
+
